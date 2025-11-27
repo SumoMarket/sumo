@@ -1,0 +1,36 @@
+# Laravel
+/vendor
+/node_modules
+/storage/*.key
+.env
+.env.*
+.env.backup
+
+# Logs
+/storage/logs
+/storage/debugbar
+
+# Cache
+/bootstrap/cache/*.php
+.phpunit.result.cache
+
+# Database
+/database/*.sqlite
+
+# Docker
+docker-compose.override.yml
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+.project
+.phpstorm/
+
+# NPM logs
+npm-debug.log
+yarn-error.log
+
