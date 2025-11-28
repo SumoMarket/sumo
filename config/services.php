@@ -1,10 +1,6 @@
 <?php
 
-
-
 return [
-
-
 
     /*
 
@@ -56,9 +52,6 @@ return [
         'secret' => env('STRIPE_SECRET_KEY'),
     ],
 
-
-
-
     'mailgun' => [
 
         'domain' => env('MAILGUN_DOMAIN'),
@@ -69,15 +62,11 @@ return [
 
     ],
 
-
-
     'postmark' => [
 
         'token' => env('POSTMARK_TOKEN'),
 
     ],
-
-
 
     'ses' => [
 
@@ -88,7 +77,5 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
 
     ],
-
-
 
 ];

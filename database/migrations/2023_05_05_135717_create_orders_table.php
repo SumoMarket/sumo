@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('tbl_orders', function (Blueprint $table) {
             $table->id();
             $table->integer('user_id')->nullable();
-            $table->float('total',10,2)->default(0);
+            $table->float('total', 10, 2)->default(0);
             $table->boolean('paid')->default(0);
             $table->timestamps();
         });

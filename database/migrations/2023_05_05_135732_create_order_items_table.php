@@ -22,8 +22,8 @@ return new class extends Migration
             $table->integer('product_id')->nullable();
             $table->string('product_name')->nullable();
             $table->string('category')->nullable();
-            $table->float('selling_price',10,2)->nullable(); //original this
-            $table->float('typcal_price',10,2)->nullable();
+            $table->float('selling_price', 10, 2)->nullable(); // original this
+            $table->float('typcal_price', 10, 2)->nullable();
             $table->boolean('paid')->default(0);
             $table->timestamps();
         });

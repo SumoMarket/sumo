@@ -1,14 +1,8 @@
 <?php
 
-
-
 use Illuminate\Support\Facades\Facade;
 
-
-
 return [
-
-
 
     /*
 
@@ -30,8 +24,6 @@ return [
 
     */
 
-
-
     'name' => env('APP_NAME', 'Laravel'),
 
     'email' => env('MAIL_FROM_ADDRESS', ''),
@@ -45,8 +37,6 @@ return [
     'TWILIO_AUTH_TOKEN' => env('TWILIO_AUTH_TOKEN'),
 
     'TWILIO_NUMBER' => env('TWILIO_NUMBER'),
-
-
 
     /*
 
@@ -68,11 +58,7 @@ return [
 
     */
 
-
-
     'env' => env('APP_ENV', 'production'),
-
-
 
     /*
 
@@ -94,11 +80,7 @@ return [
 
     */
 
-
-
     'debug' => (bool) env('APP_DEBUG', false),
-
-
 
     /*
 
@@ -120,13 +102,9 @@ return [
 
     */
 
-
-
     'url' => env('APP_URL', 'http://localhost'),
 
     'base_url' => env('BASE_URL', 'http://localhost'),
-
-
 
     'asset_url' => env('ASSET_URL', null),
     'redirect_url_google' => env('REDIRECT_URL_GOOGLE', 'http://localhost:8000/auth/google/callback'),
@@ -135,7 +113,6 @@ return [
     // 'redirect_url_google'=> env('REDIRECT_URL_GOOGLE','https://sumo.tgastaging.com/auth/google/callback'),
     // 'redirect_url_facebook'=> env('REDIRECT_URL_GOOGLE','https://sumo.tgastaging.com/auth/facebook/callback'),
     */
-
 
     /*
 
@@ -157,11 +134,7 @@ return [
 
     */
 
-
-
     'timezone' => env('APP_TIMEZONE', 'UTC'),
-
-
 
     /*
 
@@ -183,11 +156,7 @@ return [
 
     */
 
-
-
     'locale' => 'en',
-
-
 
     /*
 
@@ -209,11 +178,7 @@ return [
 
     */
 
-
-
     'fallback_locale' => 'en',
-
-
 
     /*
 
@@ -235,11 +200,7 @@ return [
 
     */
 
-
-
     'faker_locale' => 'en_US',
-
-
 
     /*
 
@@ -261,15 +222,9 @@ return [
 
     */
 
-
-
     'key' => env('APP_KEY'),
 
-
-
     'cipher' => 'AES-256-CBC',
-
-
 
     /*
 
@@ -291,11 +246,7 @@ return [
 
     */
 
-
-
     'providers' => [
-
-
 
         /*
 
@@ -351,15 +302,11 @@ return [
 
         Laravel\Socialite\SocialiteServiceProvider::class,
 
-
-
         /*
 
          * Package Service Providers...
 
          */
-
-
 
         /*
 
@@ -377,11 +324,7 @@ return [
 
         App\Providers\RouteServiceProvider::class,
 
-
-
     ],
-
-
 
     /*
 
@@ -403,8 +346,6 @@ return [
 
     */
 
-
-
     'aliases' => Facade::defaultAliases()->merge([
 
         // ...
@@ -416,7 +357,5 @@ return [
         'ExchangeRateHelper' => App\Helpers\ExchangeRateHelper::class,
 
     ])->toArray(),
-
-
 
 ];
