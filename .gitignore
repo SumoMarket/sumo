@@ -12,7 +12,7 @@
 
 # Cache
 /bootstrap/cache/*.php
-.phpunit.result.cache
+/.phpunit.cache
 
 # Database
 /database/*.sqlite
