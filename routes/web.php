@@ -181,7 +181,7 @@ Route::post('/productsearch', [DealManagementController::class, 'productsearch']
 
 // user middleware start hhere=========================================
 // ====================================================================
-Route::group(['middleware' => ['user_auth']], function () {
+Route::middleware('user_auth')->group(function () {
     Route::middleware([AdminAuth::class])->group(function () {
 
         Route::get('/admin/edit-password', [DashboardController::class, 'editPassword'])->name('admin.edit-password');
