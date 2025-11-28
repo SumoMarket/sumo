@@ -1,14 +1,9 @@
 <?php
 
-
-
 use Illuminate\Support\Facades\Facade;
-
-
+use Illuminate\Support\ServiceProvider;
 
 return [
-
-
 
     /*
 
@@ -30,8 +25,6 @@ return [
 
     */
 
-
-
     'name' => env('APP_NAME', 'Laravel'),
 
     'email' => env('MAIL_FROM_ADDRESS', ''),
@@ -45,8 +38,6 @@ return [
     'TWILIO_AUTH_TOKEN' => env('TWILIO_AUTH_TOKEN'),
 
     'TWILIO_NUMBER' => env('TWILIO_NUMBER'),
-
-
 
     /*
 
@@ -68,11 +59,7 @@ return [
 
     */
 
-
-
     'env' => env('APP_ENV', 'production'),
-
-
 
     /*
 
@@ -94,11 +81,7 @@ return [
 
     */
 
-
-
     'debug' => (bool) env('APP_DEBUG', false),
-
-
 
     /*
 
@@ -120,13 +103,9 @@ return [
 
     */
 
-
-
     'url' => env('APP_URL', 'http://localhost'),
 
     'base_url' => env('BASE_URL', 'http://localhost'),
-
-
 
     'asset_url' => env('ASSET_URL', null),
     'redirect_url_google' => env('REDIRECT_URL_GOOGLE', 'http://localhost:8000/auth/google/callback'),
@@ -135,7 +114,6 @@ return [
     // 'redirect_url_google'=> env('REDIRECT_URL_GOOGLE','https://sumo.tgastaging.com/auth/google/callback'),
     // 'redirect_url_facebook'=> env('REDIRECT_URL_GOOGLE','https://sumo.tgastaging.com/auth/facebook/callback'),
     */
-
 
     /*
 
@@ -157,11 +135,7 @@ return [
 
     */
 
-
-
     'timezone' => env('APP_TIMEZONE', 'UTC'),
-
-
 
     /*
 
@@ -183,11 +157,7 @@ return [
 
     */
 
-
-
     'locale' => 'en',
-
-
 
     /*
 
@@ -209,11 +179,7 @@ return [
 
     */
 
-
-
     'fallback_locale' => 'en',
-
-
 
     /*
 
@@ -235,11 +201,7 @@ return [
 
     */
 
-
-
     'faker_locale' => 'en_US',
-
-
 
     /*
 
@@ -261,15 +223,9 @@ return [
 
     */
 
-
-
     'key' => env('APP_KEY'),
 
-
-
     'cipher' => 'AES-256-CBC',
-
-
 
     /*
 
@@ -291,75 +247,22 @@ return [
 
     */
 
-
-
-    'providers' => [
-
-
-
+    'providers' => ServiceProvider::defaultProviders()->merge([
         /*
 
          * Laravel Framework Service Providers...
 
          */
 
-        Illuminate\Auth\AuthServiceProvider::class,
-
-        Illuminate\Broadcasting\BroadcastServiceProvider::class,
-
-        Illuminate\Bus\BusServiceProvider::class,
-
-        Illuminate\Cache\CacheServiceProvider::class,
-
-        Illuminate\Foundation\Providers\ConsoleSupportServiceProvider::class,
-
-        Illuminate\Cookie\CookieServiceProvider::class,
-
-        Illuminate\Database\DatabaseServiceProvider::class,
-
-        Illuminate\Encryption\EncryptionServiceProvider::class,
-
-        Illuminate\Filesystem\FilesystemServiceProvider::class,
-
-        Illuminate\Foundation\Providers\FoundationServiceProvider::class,
-
-        Illuminate\Hashing\HashServiceProvider::class,
-
-        Illuminate\Mail\MailServiceProvider::class,
-
-        Illuminate\Notifications\NotificationServiceProvider::class,
-
-        Illuminate\Pagination\PaginationServiceProvider::class,
-
-        Illuminate\Pipeline\PipelineServiceProvider::class,
-
-        Illuminate\Queue\QueueServiceProvider::class,
-
-        Illuminate\Redis\RedisServiceProvider::class,
-
-        Illuminate\Auth\Passwords\PasswordResetServiceProvider::class,
-
-        Illuminate\Session\SessionServiceProvider::class,
-
-        Illuminate\Translation\TranslationServiceProvider::class,
-
-        Illuminate\Validation\ValidationServiceProvider::class,
-
-        Illuminate\View\ViewServiceProvider::class,
-
         Mews\Captcha\CaptchaServiceProvider::class,
 
         Laravel\Socialite\SocialiteServiceProvider::class,
-
-
 
         /*
 
          * Package Service Providers...
 
          */
-
-
 
         /*
 
@@ -376,12 +279,7 @@ return [
         App\Providers\EventServiceProvider::class,
 
         App\Providers\RouteServiceProvider::class,
-
-
-
-    ],
-
-
+    ])->toArray(),
 
     /*
 
@@ -403,8 +301,6 @@ return [
 
     */
 
-
-
     'aliases' => Facade::defaultAliases()->merge([
 
         // ...
@@ -416,7 +312,5 @@ return [
         'ExchangeRateHelper' => App\Helpers\ExchangeRateHelper::class,
 
     ])->toArray(),
-
-
 
 ];

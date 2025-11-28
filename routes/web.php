@@ -1,50 +1,38 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\BannerManagementController;
-use App\Http\Controllers\BrokerManagementController;
-use App\Http\Controllers\BrokerkycdetailsController;
-use App\Http\Controllers\BuyerkycdetailsController;
-use App\Http\Controllers\ContactManagementController;
-use App\Http\Controllers\MarketPlaceController;
-
-use App\Http\Controllers\FrontendController\HomeController;
-use App\Http\Controllers\FrontendController\BrokerController;
-use App\Http\Controllers\FrontendController\SumoServiceController;
-use App\Http\Controllers\FrontendController\TermsandconditionsController;
-use App\Http\Controllers\FrontendController\ContactusController;
-use App\Http\Controllers\FrontendController\DemoController;
-
-use App\Http\Controllers\termsAndCondationController;
-use App\Http\Controllers\CategoryManagementController;
-use App\Http\Controllers\HowSumoWorkController;
 use App\Http\Controllers\AboutManagementController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BannerManagementController;
+use App\Http\Controllers\BrokerkycdetailsController;
+use App\Http\Controllers\BrokerManagementController;
+use App\Http\Controllers\BuyerkycdetailsController;
+use App\Http\Controllers\CategoryManagementController;
+use App\Http\Controllers\ContactManagementController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DealManagementController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\FourmController;
-use App\Http\Controllers\FrontendController\UserController;
 use App\Http\Controllers\FrontendController\BrokerAuthController;
+use App\Http\Controllers\FrontendController\BrokerController;
+use App\Http\Controllers\FrontendController\ContactusController;
+use App\Http\Controllers\FrontendController\HomeController;
+use App\Http\Controllers\FrontendController\SumoServiceController;
+use App\Http\Controllers\FrontendController\TermsandconditionsController;
+use App\Http\Controllers\FrontendController\UserController;
+use App\Http\Controllers\HowSumoWorkController;
+use App\Http\Controllers\MarketPlaceController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\termsAndCondationController;
 use App\Http\Controllers\UserDasboardController;
+use App\Http\Middleware\AdminAuth;
+use App\Http\Middleware\BrokerKycValid;
 use App\Http\Middleware\BrokerValid;
 use App\Http\Middleware\UserValid;
-use App\Http\Middleware\BrokerKycValid;
-use App\Http\Controllers\PostController;
-use App\Http\Middleware\AdminAuth;
 use Illuminate\Support\Facades\Mail;
-use App\Http\Controllers\TwilioController;
-use Twilio\Rest\Client;
-
-use Illuminate\Support\Facades\Log;
-use Stripe\StripeClient;
-use Illuminate\Http\Request;
-
-use Stripe\Stripe;
+use Illuminate\Support\Facades\Route;
 use Stripe\Webhook;
+
 Route::post('webhook', [DealManagementController::class, 'handleStripeWebhook']);
-
-
 
 /*
 |--------------------------------------------------------------------------
@@ -56,7 +44,7 @@ Route::post('webhook', [DealManagementController::class, 'handleStripeWebhook'])
 | contains the "web" middleware group. Now create something great!
 |
 */
-//ADMIN ===
+// ADMIN ===
 
 Route::get('/privacy-policy', function () {
     return view('privacy-policy');
@@ -74,7 +62,7 @@ Route::get('/privacy-policy', function () {
 // Route::get('/check-phone-ui', function () {
 //     return view('check-phone-ui');
 // });
-//USER GOOGLE AUTH ROUTE=================================================================
+// USER GOOGLE AUTH ROUTE=================================================================
 
 Route::get('/currency_converter', [HomeController::class, 'currency_converter']);
 Route::get('authorized/google/{id}', [UserController::class, 'redirectToGoogle']);
@@ -83,12 +71,10 @@ Route::get('auth/google/callback', [UserController::class, 'handleGoogleCallback
 Route::get('authorized/facebook/{id}', [UserController::class, 'redirectToFacebook']);
 Route::get('auth/facebook/callback', [UserController::class, 'handleFacebookCallback']);
 
-
 Route::get('privay_policy', [UserController::class, 'privay_policy']);
 
-
 // @frontend Route start
-//Route::get('/', [HomeController::class, 'index'])->name('home');
+// Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/', [DealManagementController::class, 'getExploreDeals'])->name('getExploreDeals');
 Route::get('/broker-pre-registration', [HomeController::class, 'showForm'])->name('show_form');
@@ -105,12 +91,6 @@ Route::post('/user_create_password', [UserController::class, 'user_create_passwo
 
 Route::get('/resend_otp', [UserController::class, 'resend_otp'])->name('resend_otp');
 
-
-
-
-
-
-
 Route::get('/user_phone_resend_otp', [UserDasboardController::class, 'user_phone_resend_otp'])->name('user_phone_resend_otp');
 Route::get('/broker_resend_otp', [BrokerAuthController::class, 'broker_resend_otp'])->name('broker_resend_otp');
 // BROKER AUTH ROUTE=================================================================
@@ -121,15 +101,13 @@ Route::post('/broker_login', [BrokerAuthController::class, 'broker_login'])->nam
 Route::post('/broker_forget_password', [BrokerAuthController::class, 'user_forget_password'])->name('broker_forget_password');
 Route::post('/broker_create_password', [BrokerAuthController::class, 'user_create_password'])->name('broker_create_password');
 Route::get('/broker-logout', [BrokerAuthController::class, 'broker_logout'])->name('broker-logout');
-//====================================================================================
+// ====================================================================================
 Route::get('/about-us', [HomeController::class, 'about_us']);
 Route::get('/contract', [HomeController::class, 'contract']);
-
 
 Route::get('/contact-us', [ContactusController::class, 'index']);
 Route::get('refresh_captcha', [ContactusController::class, 'refreshCaptcha'])->name('refresh_captcha');
 Route::post('contact_query', [ContactusController::class, 'contact_query'])->name('contact_query');
-
 
 Route::get('/how-sumo-works', [HomeController::class, 'how_sumo_works']);
 Route::get('/resources', [HomeController::class, 'resources']);
@@ -143,12 +121,9 @@ Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::post('/FQSearch', [HomeController::class, 'FQSearch'])->name('FQSearch');
 Route::get('/getCategory', [DealManagementController::class, 'getCategory']);
 
-
-
 Route::middleware([UserValid::class])->group(function () {
     Route::get('/change-login', [DealManagementController::class, 'change_login'])->name('change-login');
     Route::post('/repot_this_deal', [DealManagementController::class, 'repot_this_deal'])->name('repot_this_deal');
-
 
     Route::get('/delivery-address-price-details', [DealManagementController::class, 'delivery_address_price_details'])->name('delivery-address-price-details');
     Route::any('/billing-address-price-details', [DealManagementController::class, 'billing_address_price_details'])->name('billing-address-price-details');
@@ -184,17 +159,10 @@ Route::middleware([UserValid::class])->group(function () {
     Route::post('/fourmPostCommentReply', [FourmController::class, 'fourmPostCommentReply'])->name('fourmPostCommentReply');
     Route::post('/post_like_dislike', [FourmController::class, 'post_like_dislike'])->name('post_like_dislike');
 
-
     Route::get('/add_to_favorite/{pid}', [FavoriteController::class, 'add_to_favorite'])->name('add_to_favorite');
     Route::get('/remove_to_favorite/{pid}', [FavoriteController::class, 'remove_to_favorite'])->name('remove_to_favorite');
     Route::get('/user/favorite', [FavoriteController::class, 'user_favorite'])->name('user.favorite');
 });
-
-
-
-
-
-
 
 // @frontend Route start
 // @admin Route
@@ -203,18 +171,17 @@ Route::get('/adminlogin', function () {
     if (session('login_is') == true) {
         return redirect('/dashboard');
     }
+
     return view('admin.index');
 });
 
 Route::post('/admin_login', [AdminController::class, 'login']);
 
-
-
 Route::post('/productsearch', [DealManagementController::class, 'productsearch']);
 
-//user middleware start hhere=========================================
-//====================================================================
-Route::group(['middleware' => ['user_auth']], function () {
+// user middleware start hhere=========================================
+// ====================================================================
+Route::middleware('user_auth')->group(function () {
     Route::middleware([AdminAuth::class])->group(function () {
 
         Route::get('/admin/edit-password', [DashboardController::class, 'editPassword'])->name('admin.edit-password');
@@ -273,14 +240,11 @@ Route::group(['middleware' => ['user_auth']], function () {
         Route::post('/broker_change_status', [BrokerkycdetailsController::class, 'broker_change_status'])->name('broker_change_status');
         Route::post('/broker_change_sumo_varify_status', [BrokerkycdetailsController::class, 'broker_change_sumo_varify_status'])->name('broker_change_sumo_varify_status');
 
-
-
         Route::get('/category-management', [CategoryManagementController::class, 'index']);
         Route::post('/add_category', [CategoryManagementController::class, 'add_category']);
         Route::get('/category_delete', [CategoryManagementController::class, 'delete_category']);
 
         // <------Catgory-management-start ------>
-
 
         Route::get('/deactive_category/{id}', [CategoryManagementController::class, 'deactive_category']);
         Route::get('/active_category/{id}', [CategoryManagementController::class, 'active_category']);
@@ -308,7 +272,6 @@ Route::group(['middleware' => ['user_auth']], function () {
         Route::post('/update_sumo_service', [termsAndCondationController::class, 'update_sumo_service']);
         Route::get('/views-contract', [termsAndCondationController::class, 'views_contract']);
         Route::post('/update_contract', [termsAndCondationController::class, 'update_contract']);
-
 
         Route::get('/faq-category', [termsAndCondationController::class, 'faq_category']);
         Route::post('/add_faq_category', [termsAndCondationController::class, 'add_faq_category']);
@@ -341,7 +304,6 @@ Route::group(['middleware' => ['user_auth']], function () {
         Route::get('/delete_buyer_sumo_work/{id}', [HowSumoWorkController::class, 'delete_buyer_sumo_work']);
         Route::post('/update_buyer_sumo_work', [HowSumoWorkController::class, 'update_buyer_sumo_work']);
 
-
         Route::get('/deactive_broker_sumo_work/{id}', [HowSumoWorkController::class, 'deactive_broker_sumo_work']);
         Route::get('/active_broker_sumo_work/{id}', [HowSumoWorkController::class, 'active_broker_sumo_work']);
         Route::post('/edit_broker_sumo_work', [HowSumoWorkController::class, 'edit_broker_sumo_work']);
@@ -358,8 +320,6 @@ Route::group(['middleware' => ['user_auth']], function () {
 
         Route::get('/deactive_about_sumo/{id}', [AboutManagementController::class, 'deactive_about_sumo']);
         Route::get('/active_about_sumo/{id}', [AboutManagementController::class, 'active_about_sumo']);
-
-
 
         Route::get('/deactive_buyer_sumo_about/{id}', [AboutManagementController::class, 'deactive_buyer_sumo_about']);
         Route::get('/active_buyer_sumo_about/{id}', [AboutManagementController::class, 'active_buyer_sumo_about']);
@@ -378,11 +338,7 @@ Route::group(['middleware' => ['user_auth']], function () {
     });
 });
 
-
-
 // <------Startdeal-management ------>
-
-
 
 Route::post('/deal_manage_export_csv', [DealManagementController::class, 'deal_manage_export_csv'])->name('deal_manage_export_csv');
 Route::post('/deal_manage_search', [DealManagementController::class, 'deal_manage_search'])->name('deal_manage_search');
@@ -415,11 +371,9 @@ Route::post('/deal_qty_check_input', [DealManagementController::class, 'deal_qty
 Route::post('/deal_qty_check_checkout', [DealManagementController::class, 'deal_qty_check_checkout'])->name('deal_qty_check_checkout');
 // Route::post('/OffLineCheckout', [DealManagementController::class, 'OffLineCheckout'])->name('OffLineCheckout');
 
-
 Route::post('/deal_report_search', [DealManagementController::class, 'deal_report_search']);
 Route::post('/report_resolve_status', [DealManagementController::class, 'report_resolve_status'])->name('report_resolve_status');
 Route::post('/report_deal_csv_export', [DealManagementController::class, 'report_deal_csv_export'])->name('report_deal_csv_export');
-
 
 Route::post('/getCartItems', [DealManagementController::class, 'getCartItems'])->name('getCartItems');
 Route::post('/getCartSelectItemsTotal', [DealManagementController::class, 'getCartSelectItemsTotal'])->name('getCartSelectItemsTotal');
@@ -436,10 +390,6 @@ Route::get('broker_doc_pdf_view/{id}', [DealManagementController::class, 'broker
 
 // <------End deal management ------>
 
-
-
-
-
 // <------Start Buyer Kyc Details ------>
 Route::post('/buyer_change_status', [BuyerkycdetailsController::class, 'buyer_change_status'])->name('buyer_change_status');
 Route::get('/buyer-kyc-detailc', [BuyerkycdetailsController::class, 'index']);
@@ -449,20 +399,12 @@ Route::post('buyer_kyc_export_csv', [BuyerkycdetailsController::class, 'buyer_ky
 
 // <------End Buyer Kyc Details ------>
 
-
-
 // Route::post('/buyer_kyc_search', [BuyerkycdetailsController::class, 'buyer_kyc_search']);
 // Route::get('/all_buyer_kyc_details', [BuyerkycdetailsController::class, 'all_buyer_kyc_details']);
-
-
-
 
 // <------Catgory-management-end ------>
 
 // Route::get('/contact_search', [ContactManagementController::class, 'contact_search']);
-
-
-
 
 // Route::get('/contact-us-filters', [ContactManagementController::class, 'filters']);
 Route::post('/contact_search', [ContactManagementController::class, 'contact_search'])->name('contact_search');
@@ -470,26 +412,15 @@ Route::post('/resolve_contact', [ContactManagementController::class, 'resolve_co
 Route::get('/all_contact', [ContactManagementController::class, 'all_contact']);
 Route::post('/contact_management_export', [ContactManagementController::class, 'contact_management_export'])->name('contact_management_export');
 
-
-
 // <------Contact Us Management Start------>
-
-
-
-
 
 // <------Contact Us Management End ------>
 Route::get('/logout', [AdminController::class, 'logout']);
 
-
-
-
-
-
-//broker=======================BrokerKycValid======================================================
-//=================================================================================================
+// broker=======================BrokerKycValid======================================================
+// =================================================================================================
 Route::get('/brokers/profile', [BrokerController::class, 'index'])->name('broker_profile');
- Route::get('brokers_register', function() {
+Route::get('brokers_register', function () {
     return redirect('/')->with('error', 'Please login first!');
 });
 Route::middleware([BrokerValid::class])->group(function () {
@@ -501,7 +432,6 @@ Route::middleware([BrokerValid::class])->group(function () {
     Route::post('brokers_profile_image', [BrokerController::class, 'profile_image'])->name('broker_profile_image');
     Route::post('/brokers/kyc-upload', [BrokerController::class, 'kyc_upload'])->name('kyc_upload');
 
-
     Route::get('/broker/notification', [BrokerController::class, 'notification'])->name('broker.notification');
     Route::middleware([BrokerKycValid::class])->group(function () {
         Route::get('/brokers/deals', [BrokerController::class, 'deals'])->name('broker_deals');
@@ -511,9 +441,6 @@ Route::middleware([BrokerValid::class])->group(function () {
         Route::get('/brokers/editDeal/{id}', [BrokerController::class, 'edit_deal'])->name('broker_edit_deal');
         Route::post('/brokers/updateDeal/{id}', [BrokerController::class, 'update_deal'])->name('broker_update_deal');
         Route::get('/brokers/getDeal/{id}', [BrokerController::class, 'getDeal'])->name('getDeal');
-
-
-
 
         Route::get('/brokers/payment_method', [BrokerController::class, 'payment_method'])->name('payment_method');
         Route::post('brokers/card_delete', [BrokerController::class, 'broker_card_delete']);
@@ -535,8 +462,6 @@ Route::middleware([BrokerValid::class])->group(function () {
         Route::post('broker/delivered_parcel', [BrokerController::class, 'delivered_parcel'])->name('broker.delivered_parcel');
     });
 });
-
-
 
 // ============================================================================================================
 // ============================================================================================================
@@ -566,7 +491,6 @@ Route::middleware([UserValid::class])->group(function () {
     Route::post('user/edit_address_data', [UserDasboardController::class, 'edit_address_data'])->name('user.edit_address_data');
     Route::post('user/update_delivery_address', [UserDasboardController::class, 'update_delivery_address'])->name('user.update_delivery_address');
 
-
     // Route::get('user/billing-address-delete/{id}', [UserDasboardController::class, 'billing_address_delete'])->name('user.billing_address_delete');
     Route::get('user/verification', [UserDasboardController::class, 'verification'])->name('user.verification');
     Route::get('user/Schedule-now', [UserDasboardController::class, 'schedule_now']);
@@ -580,7 +504,6 @@ Route::middleware([UserValid::class])->group(function () {
     Route::post('user/setInterest', [UserDasboardController::class, 'setInterest'])->name('user.setInterest');
 
     Route::post('user/setInterestdelete', [UserDasboardController::class, 'setInterestdelete'])->name('user.setInterestdelete');
-
 
     Route::get('user/payment-method', [UserDasboardController::class, 'payment_method'])->name('user.payment_method');
     Route::get('user/transactions', [UserDasboardController::class, 'transactions'])->name('user.transactions');
@@ -604,7 +527,6 @@ Route::middleware([UserValid::class])->group(function () {
 
 Route::get('/sumo-rating', [PostController::class, 'sumo_rating']);
 
-
 Route::get('/updateapp', function () {
     \Artisan::call('make:model ContactManagement -mcr');
     echo 'dump-autoload complete';
@@ -620,18 +542,16 @@ Route::get('/clear', function () {
     echo 'dump-autoload complete';
 });
 
-
 Route::get('/sendsms', function () {
     sendMessage('Sumo Testing', '+918490993489');
 
     dd('done');
 });
 
-
 Route::get('/dealcheckjob', [DealManagementController::class, 'jobtest'])->name('jobtest');
 Route::get('/stripecheck', [DealManagementController::class, 'stripecheck'])->name('stripecheck');
-//Route::post('webhook', [DealManagementController::class, 'handleStripeWebhook']);
-//Route::get('webhook', [DealManagementController::class, 'stripe_webhook_bill_now_charge']);  //yaha se krna hai bill now ka webhook setup krna hai then job per kaam krna
+// Route::post('webhook', [DealManagementController::class, 'handleStripeWebhook']);
+// Route::get('webhook', [DealManagementController::class, 'stripe_webhook_bill_now_charge']);  //yaha se krna hai bill now ka webhook setup krna hai then job per kaam krna
 
 // Route::get('/Schedule-now', function () {
 //     return view('schedulenow');

@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('tbl_order_items', function (Blueprint $table) {
             $table->id();
@@ -22,8 +20,8 @@ return new class extends Migration
             $table->integer('product_id')->nullable();
             $table->string('product_name')->nullable();
             $table->string('category')->nullable();
-            $table->float('selling_price',10,2)->nullable(); //original this
-            $table->float('typcal_price',10,2)->nullable();
+            $table->float('selling_price', 10, 2)->nullable(); // original this
+            $table->float('typcal_price', 10, 2)->nullable();
             $table->boolean('paid')->default(0);
             $table->timestamps();
         });
@@ -31,10 +29,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('tbl_order_items');
     }
