@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Facade;
-use Illuminate\Support\ServiceProvider;
 
 return [
 
@@ -22,7 +21,6 @@ return [
     'redirect_url_google' => env('REDIRECT_URL_GOOGLE', 'http://localhost:8000/auth/google/callback'),
 
     'redirect_url_facebook' => env('REDIRECT_URL_FB', 'http://localhost:8000/auth/facebook/callback'),
-
 
     'aliases' => Facade::defaultAliases()->merge([
 
